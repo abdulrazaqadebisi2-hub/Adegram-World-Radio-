@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adegram Radio — Listen To Every Radio On Earth</title>
+<meta name="description" content="Adegram Radio by Adegram Studio. 30,000+ live radios from every country. Free.">
+<style>
+:root{
+--bg:#070716; --card:#12122e; --card2:#1a1a3f; --green:#00e676; --purple:#7c3aed; --pink:#ec4899; --orange:#f97316; --muted:#9aa0b8;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:var(--bg);color:#fff;min-height:100vh;overflow-x:hidden}
+/* GRAPHIC BACKGROUND */
+.bg-art{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+radial-gradient(700px 350px at 5% -5%, rgba(124,58,237,.45), transparent 60%),
+radial-gradient(700px 350px at 95% 10%, rgba(0,230,118,.25), transparent 60%),
+radial-gradient(600px 400px at 50% 110%, rgba(236,72,153,.22), transparent 60%),
+radial-gradient(400px 300px at 80% 60%, rgba(249,115,22,.12), transparent 60%)}
+.bg-art:before{content:"📻 🎵 🌍 🎧 🎶 📻 🎤 🌍";position:absolute;top:10px;left:0;right:0;text-align:center;font-size:38px;opacity:.08;letter-spacing:18px}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);background:rgba(7,7,22,.88);border-bottom:1px solid rgba(255,255,255,.09);padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:12px}
+.logoIcon{width:54px;height:54px;border-radius:18px;background:linear-gradient(135deg,var(--green),var(--purple),var(--pink));display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 10px 28px rgba(124,58,237,.55);animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+.logo b{font-size:21px;line-height:1.1}.logo b span{background:linear-gradient(90deg,var(--green),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo small{color:var(--muted);font-size:11px}
+.live{ background:linear-gradient(90deg,#ef4444,#f97316);padding:7px 13px;border-radius:20px;font-size:12px;font-weight:800;display:flex;gap:6px;align-items:center}
+.dot{width:8px;height:8px;background:#fff;border-radius:50%;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.wrap{max-width:1250px;margin:auto;padding:16px;padding-bottom:195px}
+/* HERO WITH GRAPHICS */
+.hero{border-radius:28px;padding:24px;position:relative;overflow:hidden;background:linear-gradient(135deg,#4c1d95 0%,#1e1b4b 35%,#064e3b 70%,#831843 100%);border:1px solid rgba(255,255,255,.18);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.hero:after{content:"🎧";position:absolute;right:18px;top:10px;font-size:90px;opacity:.18}
+.hero h1{font-size:34px;line-height:1.05;max-width:700px}
+.hero h1 span{color:var(--green)}
+.hero p{color:#e2e8f0;margin-top:10px;line-height:1.6;max-width:650px;font-size:14px}
+.stats{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}
+.stat{background:rgba(0,0,0,.4);backdrop-filter:blur(10px);padding:8px 14px;border-radius:20px;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,.12)}
+.search{display:flex;gap:8px;margin-top:16px}
+.search input{flex:1;padding:15px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);color:#fff;font-size:15px;outline:none}
+.search input:focus{border-color:var(--green)}
+.search button{padding:15px 20px;border-radius:16px;border:none;background:var(--green);color:#000;font-weight:800;cursor:pointer}
+.filters{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.filters select{flex:1;min-width:155px;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.15);background:#0b0b22;color:#fff}
+/* GENRE GRAPHICS */
+.genres{display:flex;gap:10px;margin:18px 0;overflow-x:auto;padding-bottom:6px}
+.genres button{flex:none;padding:12px 16px;border-radius:20px;border:1px solid rgba(255,255,255,.12);background:var(--card);color:#fff;cursor:pointer;font-weight:700;display:flex;gap:6px;align-items:center}
+.genres button.active{background:linear-gradient(90deg,var(--green),var(--purple));border:none;box-shadow:0 8px 22px rgba(0,230,118,.35)}
+.tabs{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+.tabs button{padding:11px 18px;border-radius:20px;border:1px solid rgba(255,255,255,.12);background:var(--card);color:#fff;cursor:pointer;font-weight:700}
+.tabs button.active{background:#fff;color:#000}
+.sectionHead{display:flex;justify-content:space-between;align-items:center;margin:16px 0 12px}
+.sectionHead h2{font-size:19px}.sectionHead span{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card2{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:14px;cursor:pointer;transition:.2s;position:relative;overflow:hidden}
+.card2:hover{transform:translateY(-5px);border-color:var(--green);box-shadow:0 14px 35px rgba(0,0,0,.5)}
+.card2.active{border-color:var(--green);background:linear-gradient(180deg,#123a2a,#12122e)}
+.card2 .top{display:flex;gap:11px;align-items:center}
+.card2 img{width:60px;height:60px;border-radius:16px;object-fit:cover;background:#000;flex:none;border:2px solid rgba(255,255,255,.1)}
+.card2 b{font-size:14px;line-height:1.25;display:block}
+.card2 small{color:var(--muted);font-size:11px}
+.wave{height:22px;display:flex;gap:3px;align-items:end;margin-top:10px;opacity:.7}
+.wave i{display:block;width:4px;background:linear-gradient(var(--green),var(--pink));border-radius:4px;height:8px;animation:wave 1s infinite alternate}
+.wave i:nth-child(2){animation-delay:.1s}.wave i:nth-child(3){animation-delay:.2s}.wave i:nth-child(4){animation-delay:.3s}.wave i:nth-child(5){animation-delay:.4s}
+@keyframes wave{from{height:6px}to{height:20px}}
+.playBtnSmall{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:var(--green);color:#000;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;box-shadow:0 8px 20px rgba(0,230,118,.5)}
+.liveBadge{position:absolute;top:10px;right:10px;background:#ef4444;color:#fff;font-size:10px;padding:3px 8px;border-radius:20px;font-weight:800}
+.empty{grid-column:1/-1;text-align:center;padding:44px;color:var(--muted);background:var(--card);border-radius:22px;font-size:15px}
+/* PLAYER */
+.player{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(8,8,24,.97);backdrop-filter:blur(22px);border-top:1px solid rgba(255,255,255,.14);padding:12px 16px}
+.playerMain{max-width:1250px;margin:auto;display:flex;align-items:center;gap:12px}
+.playerMain img{width:64px;height:64px;border-radius:18px;object-fit:cover;background:#000;flex:none;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+.pInfo{flex:1;min-width:0}
+.pInfo b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;font-size:16px}
+.pInfo small{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.pInfo .rec{color:#ff6b6b;font-weight:700;display:none}
+.pControls{display:flex;gap:6px;align-items:center}
+.pControls button{width:44px;height:44px;border-radius:50%;border:none;cursor:pointer;font-size:18px;background:#22224a;color:#fff}
+.pControls button.big{width:60px;height:60px;background:var(--green);color:#000;font-size:23px;box-shadow:0 10px 22px rgba(0,230,118,.45)}
+.pControls button.recBtn{width:auto;padding:0 14px;border-radius:20px;background:#ef4444;color:#fff;font-size:13px;font-weight:800}
+.pControls button.recBtn.recording{animation:blink 1s infinite}
+.playerBottom{max-width:1250px;margin:10px auto 0;display:flex;gap:10px;align-items:center}
+.playerBottom input[type=range]{flex:1;accent-color:var(--green)}
+.chip{background:#22224a;padding:7px 13px;border-radius:20px;font-size:12px;cursor:pointer;white-space:nowrap;border:none;color:#fff}
+#loading{text-align:center;padding:26px;color:var(--muted)}
+footer{text-align:center;color:#5b5b7a;font-size:12px;padding:16px}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.hero h1{font-size:27px}.playerMain img{width:54px;height:54px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.hideM{display:none}}
+</style>
+</head>
+<body>
+<div class="bg-art"></div>
+<header>
+<div class="logo"><div class="logoIcon">📻</div><div><b>Adegram <span>Radio</span></b><br><small>by Adegram Studio • CEO Abdulrazaq • Listen Worldwide</small></div></div>
+<div class="live"><span class="dot"></span> LIVE • FREE</div>
+</header>
+
+<div class="wrap">
+<div class="hero">
+<h1>Listen To Every Radio<br>On Earth <span>🌍📻</span></h1>
+<p>30,000+ live stations. Nigeria, Ghana, USA, UK, India, South Africa. Afrobeats, News, Gospel, Sports, Talk. No login. No subscription. Just press play.</p>
+<div class="stats"><span class="stat">🌍 200+ Countries</span><span class="stat">📻 30,000+ Stations</span><span class="stat">❤️ Favourites Saved</span><span class="stat">⏺️ Record & Download</span><span class="stat">🔒 Background Play</span></div>
+<div class="search"><input id="searchInput" placeholder="🔍 Search radio... e.g Wazobia, BBC, Cool FM, Naija FM" oninput="searchRadio()"><button onclick="searchRadio()">Search</button></div>
+<div class="filters">
+<select id="countrySelect" onchange="loadByCountry()">
+<option value="">🌍 All Countries</option><option value="Nigeria">🇳🇬 Nigeria</option><option value="Ghana">🇬🇭 Ghana</option><option value="South Africa">🇿🇦 South Africa</option><option value="Kenya">🇰🇪 Kenya</option><option value="United States">🇺🇸 USA</option><option value="United Kingdom">🇬🇧 UK</option><option value="Canada">🇨🇦 Canada</option><option value="France">🇫🇷 France</option><option value="Germany">🇩🇪 Germany</option><option value="India">🇮🇳 India</option><option value="Brazil">🇧🇷 Brazil</option><option value="Jamaica">🇯🇲 Jamaica</option><option value="Australia">🇦🇺 Australia</option><option value="United Arab Emirates">🇦🇪 UAE</option>
+</select>
+<select id="genreSelect" onchange="loadByGenre()">
+<option value="">🎵 All Genres</option><option value="afrobeats">🎶 Afrobeats</option><option value="news">📰 News</option><option value="sports">⚽ Sports</option><option value="gospel">✝️ Gospel</option><option value="islamic">☪️ Islamic</option><option value="hip-hop">🎤 Hip Hop</option><option value="pop">🎧 Pop</option><option value="talk">💬 Talk</option><option value="jazz">🎷 Jazz</option><option value="oldies">📀 Oldies</option>
+</select>
+</div>
+</div>
+
+<div class="genres" id="genreBar"></div>
+
+<div class="tabs" id="tabs"></div>
+
+<div class="sectionHead"><h2 id="sectionText">🔥 Top Radios In The World</h2><span id="countText"></span></div>
+<div id="loading">Loading beautiful radios... 🎧</div>
+<div class="grid" id="stationGrid"></div>
+<div id="recList" style="display:none"></div>
+<footer>© 2026 Adegram Studio • Adegram Radio • Made in Nigeria, For The World 🌍</footer>
+</div>
+
+<div class="player">
+<div class="playerMain">
+<img id="pImg" src="https://cdn-icons-png.flaticon.com/512/727/727269.png">
+<div class="pInfo"><b id="pName">Pick a station to start listening</b><small id="pMeta">Adegram Radio • Free • By Adegram Studio</small><small class="rec" id="recStatus">● Recording... <span id="recTimer">00:00</span></small></div>
+<div class="pControls">
+<button onclick="prevStation()">⏮️</button>
+<button class="big" id="playBtn" onclick="togglePlay()">▶️</button>
+<button onclick="nextStation()">⏭️</button>
+<button class="recBtn" id="recBtn" onclick="toggleRadioRecord()">⏺️ REC</button>
+<button onclick="toggleFav()">❤️</button>
+</div>
+</div>
+<div class="playerBottom">
+<span>🔈</span><input type="range" min="0" max="100" value="80" oninput="setVolume(this.value)"><span>🔊</span>
+<button class="chip hideM" onclick="setSleepTimer()">⏰ Sleep Timer</button>
+<button class="chip hideM" onclick="shareSite()">🔗 Share App</button>
+<button class="chip" style="background:#00e676;color:#000;font-weight:800">🔒 Background Play ON</button>
+</div>
+</div>
+
+<audio id="audio" preload="none" playsinline></audio>
+
+<script>
+const API="https://de1.api.radio-browser.info/json";
+let stations=[], currentIndex=-1, currentTab="Top", currentGenre="";
+let favourites=JSON.parse(localStorage.getItem('adegram_favs')||'[]');
+let audio=document.getElementById('audio'); audio.volume=0.8;
+let mediaRecorder=null, recChunks=[], recStartTime=0, recTimerInt=null;
+const TABS=["Top","Naija","Favourites","Recordings"];
+const GENRES=[{n:"All",v:"",e:"🌍"},{n:"Afrobeats",v:"afrobeats",e:"🎶"},{n:"News",v:"news",e:"📰"},{n:"Sports",v:"sports",e:"⚽"},{n:"Gospel",v:"gospel",e:"✝️"},{n:"Hip Hop",v:"hip-hop",e:"🎤"},{n:"Pop",v:"pop",e:"🎧"},{n:"Talk",v:"talk",e:"💬"},{n:"Jazz",v:"jazz",e:"🎷"}];
+
+function renderGenreBar(){
+  document.getElementById('genreBar').innerHTML=GENRES.map(g=>`<button class="${currentGenre===g.v?'active':''}" onclick="pickGenre('${g.v}')">${g.e} ${g.n}</button>`).join('');
+}
+function pickGenre(v){ currentGenre=v; renderGenreBar(); if(!v) return loadTop(); fetchStations(`${API}/stations/bytag/${encodeURIComponent(v)}?hidebroken=true&order=clickcount&reverse=true`, "🎵 "+v+" Radios"); }
+function renderTabs(){ document.getElementById('tabs').innerHTML=TABS.map(t=>`<button class="${t===currentTab?'active':''}" onclick="setTab('${t}')">${t==='Top'?'🔥 Top World':t==='Naija'?'🇳🇬 Naija':t==='Favourites'?'❤️ Favourites':'⏺️ My Recordings'}</button>`).join(''); }
+function setTab(t){ currentTab=t; renderTabs(); if(t==='Top') loadTop(); else if(t==='Naija') loadNaija(); else if(t==='Favourites') loadFavourites(); else if(t==='Recordings') loadRecordings(); }
+async function fetchStations(url,label){
+  document.getElementById('sectionText').innerText=label||"📻 Radios";
+  document.getElementById('loading').innerText="Loading radios... 🎧"; document.getElementById('loading').style.display='block';
+  document.getElementById('recList').style.display='none'; document.getElementById('stationGrid').style.display='grid';
+  try{ let res=await fetch(url); let data=await res.json(); stations=data.filter(s=>s.url_resolved && s.url_resolved.startsWith('http')).slice(0,60); renderStations(); }
+  catch(e){ document.getElementById('loading').innerText="Network error. Check your data & try again."; }
+}
+function renderStations(){
+  let grid=document.getElementById('stationGrid'); document.getElementById('loading').style.display='none';
+  document.getElementById('countText').innerText=stations.length+" stations";
+  if(stations.length===0){ grid.innerHTML="<div class='empty'>😔 No radio found.<br>Try another search or country.</div>"; return; }
+  grid.innerHTML=stations.map((s,i)=>{
+    let isFav=favourites.find(f=>f.stationuuid===s.stationuuid)?"❤️":"🤍";
+    return `<div class="card2 ${i===currentIndex?'active':''}" onclick="playStation(${i})">
+      <div class="liveBadge">● LIVE</div>
+      <div class="top"><img src="${s.favicon||'https://cdn-icons-png.flaticon.com/512/727/727269.png'}" onerror="this.src='https://cdn-icons-png.flaticon.com/512/727/727269.png'"><div><b>${escapeHtml(s.name)}</b><small>📍 ${escapeHtml(s.country||'World')} • ${escapeHtml(s.tags? s.tags.split(',')[0]:'Radio')}</small><br><small>👥 ${s.clickcount||0} listening • ${isFav}</small></div></div>
+      <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="playBtnSmall">${i===currentIndex?'⏸️':'▶️'}</div>
+    </div>`;
+  }).join('');
+}
+function escapeHtml(t){ return (t||'').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+async function playStation(i){
+  currentIndex=i; let s=stations[i]; audio.src=s.url_resolved;
+  try{ await audio.play(); document.getElementById('playBtn').innerText="⏸️"; }catch(e){ alert("This station no work now, try another one."); }
+  document.getElementById('pName').innerText=s.name;
+  document.getElementById('pMeta').innerText=(s.country||'World')+" • "+(s.tags? s.tags.split(',').slice(0,2).join(' • '):'Radio')+" • Adegram Radio";
+  document.getElementById('pImg').src=s.favicon||'https://cdn-icons-png.flaticon.com/512/727/727269.png';
+  updateMediaSession(s);
+  fetch(`${API}/stations/byuuid/${s.stationuuid}/click`,{method:'POST'}).catch(()=>{});
+  renderStations();
+}
+function updateMediaSession(station){
+  if('mediaSession' in navigator){
+    try{
+      navigator.mediaSession.metadata=new MediaMetadata({title:station.name, artist:'Adegram Radio - '+(station.country||'World'), album:'Adegram Studio', artwork:[{src:station.favicon||'https://cdn-icons-png.flaticon.com/512/727/727269.png', sizes:'512x512', type:'image/png'}]});
+      navigator.mediaSession.setActionHandler('play',()=>{audio.play(); document.getElementById('playBtn').innerText='⏸️';});
+      navigator.mediaSession.setActionHandler('pause',()=>{audio.pause(); document.getElementById('playBtn').innerText='▶️';});
+      navigator.mediaSession.setActionHandler('previoustrack',()=>prevStation());
+      navigator.mediaSession.setActionHandler('nexttrack',()=>nextStation());
+    }catch(e){}
+  }
+}
+function togglePlay(){ if(!audio.src) return alert("Pick a station first 👆"); if(audio.paused){ audio.play(); document.getElementById('playBtn').innerText="⏸️"; } else { audio.pause(); document.getElementById('playBtn').innerText="▶️"; } }
+function nextStation(){ if(currentIndex<stations.length-1) playStation(currentIndex+1); }
+function prevStation(){ if(currentIndex>0) playStation(currentIndex-1); }
+function setVolume(v){ audio.volume=v/100; }
+async function toggleRadioRecord(){
+  let btn=document.getElementById('recBtn');
+  if(!mediaRecorder){
+    if(!audio.src) return alert("Play a station first, then record");
+    try{
+      let stream=audio.captureStream ? audio.captureStream() : audio.mozCaptureStream();
+      if(!stream) return alert("Recording need Chrome for Android. Radio go still play for background.");
+      recChunks=[]; mediaRecorder=new MediaRecorder(stream,{mimeType:'audio/webm'});
+      mediaRecorder.ondataavailable=e=>{ if(e.data.size>0) recChunks.push(e.data); };
+      mediaRecorder.onstop=()=>{
+        let blob=new Blob(recChunks,{type:'audio/webm'}); let url=URL.createObjectURL(blob);
+        let name=(stations[currentIndex]?.name||'Adegram-Radio')+" - "+new Date().toLocaleString().replace(/[/:,]/g,'-');
+        let meta=JSON.parse(localStorage.getItem('adegram_recordings_meta')||'[]');
+        meta.push({name:name, date:new Date().toLocaleString(), station:stations[currentIndex]?.name||'Radio'});
+        localStorage.setItem('adegram_recordings_meta', JSON.stringify(meta));
+        let a=document.createElement('a'); a.href=url; a.download=name+".webm"; a.click();
+        alert("✅ Recording saved & downloaded! Check Downloads folder.");
+      };
+      mediaRecorder.start(); recStartTime=Date.now();
+      document.getElementById('recStatus').style.display='block'; btn.innerText="⏹️ STOP"; btn.classList.add('recording');
+      recTimerInt=setInterval(()=>{ let s=Math.floor((Date.now()-recStartTime)/1000); let m=String(Math.floor(s/60)).padStart(2,'0'); let ss=String(s%60).padStart(2,'0'); document.getElementById('recTimer').innerText=`${m}:${ss}`; },1000);
+    }catch(e){ alert("Recording need Chrome for Android."); }
+  } else { mediaRecorder.stop(); mediaRecorder=null; clearInterval(recTimerInt); document.getElementById('recStatus').style.display='none'; btn.innerText="⏺️ REC"; btn.classList.remove('recording'); }
+}
+function loadRecordings(){
+  document.getElementById('stationGrid').style.display='none'; document.getElementById('loading').style.display='none';
+  let box=document.getElementById('recList'); box.style.display='block'; document.getElementById('sectionText').innerText="⏺️ My Recordings";
+  let meta=JSON.parse(localStorage.getItem('adegram_recordings_meta')||'[]');
+  if(meta.length===0){ box.innerHTML="<div class='empty'>No recordings yet.<br>Play a station → Click ⏺️ REC → Click STOP. E go download to your phone.</div>"; return; }
+  box.innerHTML="<div class='card2' style='cursor:default'><h3>⏺️ My Recordings</h3><p style='color:#9aa0b8;margin-top:6px'>Recordings dey for your Downloads folder.</p>"+meta.map(r=>`<div style='background:#070716;padding:12px;border-radius:12px;margin-top:10px'><b>${escapeHtml(r.name)}</b><br><small>${escapeHtml(r.station)} • ${escapeHtml(r.date)}</small></div>`).join('')+"</div>";
+}
+function setSleepTimer(){
+  let mins=prompt("Sleep Timer — After how many minutes make radio stop? e.g 15, 30, 60","30");
+  if(!mins) return; setTimeout(()=>{ audio.pause(); document.getElementById('playBtn').innerText="▶️"; alert("🌙 Sleep Timer: Radio don stop. Good night from Adegram Radio"); }, parseInt(mins)*60*1000);
+  alert("⏰ Sleep Timer set for "+mins+" mins. Radio go stop automatically.");
+}
+function loadTop(){ fetchStations(`${API}/stations/topclick/60?hidebroken=true&order=clickcount&reverse=true`, "🔥 Top Radios In The World"); }
+function loadNaija(){ fetchStations(`${API}/stations/bycountry/Nigeria?hidebroken=true&order=clickcount&reverse=true`, "🇳🇬 Top Naija Radios"); }
+function loadByCountry(){ let c=document.getElementById('countrySelect').value; if(!c) return loadTop(); fetchStations(`${API}/stations/bycountry/${encodeURIComponent(c)}?hidebroken=true&order=clickcount&reverse=true`, "🌍 Radios in "+c); }
+function loadByGenre(){ let g=document.getElementById('genreSelect').value; if(!g) return loadTop(); fetchStations(`${API}/stations/bytag/${encodeURIComponent(g)}?hidebroken=true&order=clickcount&reverse=true`, "🎵 "+g+" Radios"); }
+function searchRadio(){ let q=document.getElementById('searchInput').value.trim(); if(q.length<2) return; clearTimeout(window.searchTimer); window.searchTimer=setTimeout(()=>{ fetchStations(`${API}/stations/search?name=${encodeURIComponent(q)}&hidebroken=true&order=clickcount&reverse=true`, "🔍 Search: "+q); },500); }
+function toggleFav(){
+  if(currentIndex<0) return alert("Play a station first");
+  let s=stations[currentIndex]; let ex=favourites.find(f=>f.stationuuid===s.stationuuid);
+  if(ex){ favourites=favourites.filter(f=>f.stationuuid!==s.stationuuid); alert("Removed from favourites"); } else { favourites.push(s); alert("❤️ Added to Favourites!"); }
+  localStorage.setItem('adegram_favs', JSON.stringify(favourites)); renderStations();
+}
+function loadFavourites(){
+  document.getElementById('stationGrid').style.display='grid'; document.getElementById('recList').style.display='none';
+  document.getElementById('sectionText').innerText="❤️ My Favourites"; stations=favourites; renderStations();
+  if(favourites.length===0){ document.getElementById('loading').innerText="No favourites yet. Play station, click ❤️"; document.getElementById('loading').style.display='block'; }
+}
+function shareSite(){
+  let text="Listen to every radio on earth free 🌍📻 Adegram Radio by Adegram Studio - "+location.href;
+  if(navigator.share){ navigator.share({title:'Adegram Radio', text:text, url:location.href}); }
+  else { navigator.clipboard.writeText(location.href); alert("Link copied! Share for WhatsApp: "+location.href); }
+}
+renderGenreBar(); renderTabs(); loadTop();
+</script>
+</body>
+  </html>
